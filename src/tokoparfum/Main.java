@@ -38,8 +38,7 @@ public class Main {
                 case 2: lakukanPembelian(); break;
                 case 3: kelolaStok(); break;
                 case 4:
-                    System.out.println("Total transaksi berhasil: "
-                            + Transaksi.getTotalTransaksi());
+                    Transaksi.tampilkanRiwayatTransaksi();
                     break;
                 case 0:
                     berjalan = false;
