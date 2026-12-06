@@ -41,6 +41,13 @@ public abstract class Produk {
         System.out.println("Catatan stok: " + catatan);
     }
 
+    public boolean aturStok(int jumlah) {
+        if (jumlah < 0) return false;
+        stok = jumlah;
+        tersedia = stok > 0;
+        return true;
+    }
+
     public boolean kurangiStok(int jumlah) {
         if (jumlah <= 0 || jumlah > stok) return false;
         stok -= jumlah;
