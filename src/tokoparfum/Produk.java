@@ -51,7 +51,7 @@ public abstract class Produk {
     public abstract String getJenisParfum();
 
     public void tampilkanInfo() {
-        System.out.printf("%-8s %-24s Rp%,.0f  Stok: %-3d %s%n",
+        System.out.printf("| %-6s | %-22s | Rp%-11,.0f | %-5d | %-10s |%n",
                 kode, namaProduk, harga, stok,
                 tersedia ? "Tersedia" : "Habis");
     }
