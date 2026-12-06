@@ -23,6 +23,11 @@ public abstract class Produk {
     public boolean isTersedia() { return tersedia; }
     public char getKodeKategori() { return kodeKategori; }
 
+    // Akses default: hanya dapat diakses dari package tokoparfum.
+    String ringkasanStok() {
+        return namaProduk + " - stok: " + stok;
+    }
+
     public void tambahStok(int jumlah) {
         if (jumlah > 0) {
             stok += jumlah;
