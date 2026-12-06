@@ -36,7 +36,8 @@ public class Main {
             switch (pilihan) {
                 case 1: tampilkanKatalog(); break;
                 case 2: lakukanPembelian(); break;
-                case 3:
+                case 3: kelolaStok(); break;
+                case 4:
                     System.out.println("Total transaksi berhasil: "
                             + Transaksi.getTotalTransaksi());
                     break;
@@ -65,7 +66,8 @@ public class Main {
         System.out.println("\n------------- MENU -------------");
         System.out.println("1. Lihat katalog parfum");
         System.out.println("2. Beli parfum");
-        System.out.println("3. Lihat jumlah transaksi");
+        System.out.println("3. Tambah / atur stok");
+        System.out.println("4. Lihat jumlah transaksi");
         System.out.println("0. Keluar");
         System.out.println("--------------------------------");
     }
@@ -79,6 +81,35 @@ public class Main {
             produk.tampilkanInfo();
         }
         System.out.println("-------------------------------------------------------------------------------");
+    }
+
+
+    private static void kelolaStok() {
+        tampilkanKatalog();
+        System.out.print("\nMasukkan kode parfum: ");
+        String kode = input.nextLine().trim();
+        Produk produkDipilih = null;
+        for (Produk produk : katalog) {
+            if (produk.getKode().equalsIgnoreCase(kode)) { produkDipilih = produk; break; }
+        }
+        if (produkDipilih == null) { System.out.println("Kode parfum tidak ditemukan."); return; }
+        System.out.println("Stok saat ini: " + produkDipilih.getStok());
+        System.out.println("1. Tambah stok");
+        System.out.println("2. Atur jumlah stok");
+        System.out.print("Pilih tindakan: ");
+        if (!input.hasNextInt()) { System.out.println("Input harus berupa angka."); input.nextLine(); return; }
+        int tindakan = input.nextInt(); input.nextLine();
+        if (tindakan != 1 && tindakan != 2) { System.out.println("Pilihan tidak tersedia."); return; }
+        System.out.print(tindakan == 1 ? "Jumlah stok yang ditambahkan: " : "Jumlah stok baru: ");
+        if (!input.hasNextInt()) { System.out.println("Jumlah harus berupa angka."); input.nextLine(); return; }
+        int jumlah = input.nextInt(); input.nextLine();
+        if (tindakan == 1) {
+            if (jumlah <= 0) { System.out.println("Jumlah penambahan harus lebih dari 0."); return; }
+            produkDipilih.tambahStok(jumlah, "Penambahan stok");
+        } else if (!produkDipilih.aturStok(jumlah)) {
+            System.out.println("Stok tidak boleh kurang dari 0."); return;
+        }
+        System.out.println("Stok berhasil diperbarui: " + produkDipilih.getStok());
     }
 
     private static void lakukanPembelian() {
