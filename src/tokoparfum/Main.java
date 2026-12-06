@@ -71,13 +71,14 @@ public class Main {
     }
 
     private static void tampilkanKatalog() {
-        System.out.println("\n================ KATALOG PARFUM ================");
-        System.out.printf("%-8s %-24s %-14s %-10s%n",
-                "Kode", "Nama", "Harga", "Stok");
+        System.out.println("\n=============================== KATALOG PARFUM ===============================");
+        System.out.printf("| %-6s | %-22s | %-14s | %-5s | %-10s |%n",
+                "Kode", "Nama", "Harga", "Stok", "Status");
+        System.out.println("-------------------------------------------------------------------------------");
         for (Produk produk : katalog) {
             produk.tampilkanInfo();
         }
-        System.out.println("================================================");
+        System.out.println("-------------------------------------------------------------------------------");
     }
 
     private static void lakukanPembelian() {
