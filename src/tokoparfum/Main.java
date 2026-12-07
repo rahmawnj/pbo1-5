@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
-    private static final String NAMA_TOKO = "Aroma Parfum Store";
+    private static final String NAMA_TOKO = "Rainora Parfum Store";
     private static final Scanner input = new Scanner(System.in);
     private static final ArrayList<Produk> katalog = new ArrayList<>();
 
@@ -66,7 +66,7 @@ public class Main {
         System.out.println("1. Lihat katalog parfum");
         System.out.println("2. Beli parfum");
         System.out.println("3. Tambah / atur stok");
-        System.out.println("4. Lihat jumlah transaksi");
+        System.out.println("4. Riwayat transaksi");
         System.out.println("0. Keluar");
         System.out.println("--------------------------------");
     }
