@@ -21,35 +21,7 @@ Aplikasi ini menggunakan studi kasus pengelolaan toko parfum dengan dua jenis pr
 ## Teknologi
 
 - Java
-- JDK untuk mengompilasi source code
-- JVM untuk menjalankan bytecode Java
-- Java Collections Framework: `ArrayList`
-- Java Scanner untuk menerima input pengguna
-
-## Struktur project
-
-```text
-src/
-└── tokoparfum/
-    ├── Main.java
-    ├── Produk.java
-    ├── Parfum.java
-    ├── ParfumOriginal.java
-    ├── ParfumDecant.java
-    └── Transaksi.java
-```
-
-## Cara menjalankan
-
-Pastikan JDK sudah terpasang. Jalankan perintah berikut dari folder utama project:
-
-```bash
-javac -d out src/tokoparfum/*.java
-java -cp out tokoparfum.Main
-```
-
-Perintah pertama mengompilasi seluruh file Java ke folder `out`. Perintah kedua menjalankan class utama `tokoparfum.Main` melalui JVM.
-
-## Catatan
-
-Aplikasi ini masih menggunakan penyimpanan sementara di memori. Data stok dan riwayat transaksi akan kembali ke kondisi awal ketika program dijalankan ulang karena belum menggunakan database atau penyimpanan permanen.
+- JDK
+- JVM
+- Java Collections Framework (`ArrayList`)
+- Java Scanner
